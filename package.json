@@ -1,0 +1,67 @@
+{
+  "name": "pg-schema-react-flow",
+  "version": "0.1.0",
+  "description": "Interactive Postgres schema diagram for React: tables as nodes, foreign keys as edges, built on React Flow.",
+  "keywords": [
+    "postgres",
+    "schema",
+    "diagram",
+    "react",
+    "react-flow",
+    "erd"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rgb3000/pg-schema-react-flow.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./src/styles.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server/index.ts",
+    "./react": "./src/react/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build:demo": "vite build",
+    "test": "vitest run",
+    "test:db": "bash scripts/test-db.sh",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.4"
+  },
+  "peerDependencies": {
+    "@xyflow/react": ">=12",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "@xyflow/react": "12.12.1",
+    "kysely": "0.29.9",
+    "oxlint": "1.95.0",
+    "pg": "8.23.1",
+    "postgres": "4.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@10.30.3"
+}

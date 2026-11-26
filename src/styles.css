@@ -1,0 +1,598 @@
+/*
+ * pg-schema-react-flow
+ *
+ * Colours come from the shadcn/ui variables when the host defines them
+ * (--background, --foreground, --card, --muted, --border, --primary, ...),
+ * otherwise from the light or dark fallbacks below. To restyle without shadcn,
+ * set the --psd-* variables on .psd-root (className or style prop).
+ *
+ * React Flow's own stylesheet is imported here, so a host imports only this
+ * file. Its controls, minimap and background are re-themed further down.
+ */
+
+@import "@xyflow/react/dist/style.css";
+
+.psd-root {
+  --psd-bg: var(--background, #ffffff);
+  --psd-fg: var(--foreground, #0a0a0a);
+  --psd-card: var(--card, #ffffff);
+  --psd-card-fg: var(--card-foreground, #0a0a0a);
+  --psd-muted: var(--muted, #f5f5f5);
+  --psd-muted-fg: var(--muted-foreground, #737373);
+  --psd-border: var(--border, #e5e5e5);
+  --psd-primary: var(--primary, #171717);
+  --psd-primary-fg: var(--primary-foreground, #fafafa);
+  --psd-secondary: var(--secondary, #f5f5f5);
+  --psd-secondary-fg: var(--secondary-foreground, #171717);
+  --psd-destructive: var(--destructive, #dc2626);
+  --psd-warning: var(--warning, #c2410c);
+  --psd-popover: var(--popover, #ffffff);
+  --psd-popover-fg: var(--popover-foreground, #0a0a0a);
+  --psd-ring: var(--ring, #a3a3a3);
+  --psd-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.03);
+}
+
+@media (prefers-color-scheme: dark) {
+  .psd-root {
+    --psd-bg: var(--background, #0a0a0a);
+    --psd-fg: var(--foreground, #fafafa);
+    --psd-card: var(--card, #171717);
+    --psd-card-fg: var(--card-foreground, #fafafa);
+    --psd-muted: var(--muted, #262626);
+    --psd-muted-fg: var(--muted-foreground, #a1a1a1);
+    --psd-border: var(--border, #2e2e2e);
+    --psd-primary: var(--primary, #e5e5e5);
+    --psd-primary-fg: var(--primary-foreground, #171717);
+    --psd-secondary: var(--secondary, #262626);
+    --psd-secondary-fg: var(--secondary-foreground, #fafafa);
+    --psd-destructive: var(--destructive, #f87171);
+    --psd-warning: var(--warning, #fb923c);
+    --psd-popover: var(--popover, #171717);
+    --psd-popover-fg: var(--popover-foreground, #fafafa);
+    --psd-ring: var(--ring, #737373);
+    --psd-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+}
+
+.dark .psd-root,
+.psd-root.dark {
+  --psd-bg: var(--background, #0a0a0a);
+  --psd-fg: var(--foreground, #fafafa);
+  --psd-card: var(--card, #171717);
+  --psd-card-fg: var(--card-foreground, #fafafa);
+  --psd-muted: var(--muted, #262626);
+  --psd-muted-fg: var(--muted-foreground, #a1a1a1);
+  --psd-border: var(--border, #2e2e2e);
+  --psd-primary: var(--primary, #e5e5e5);
+  --psd-primary-fg: var(--primary-foreground, #171717);
+  --psd-secondary: var(--secondary, #262626);
+  --psd-secondary-fg: var(--secondary-foreground, #fafafa);
+  --psd-destructive: var(--destructive, #f87171);
+  --psd-warning: var(--warning, #fb923c);
+  --psd-popover: var(--popover, #171717);
+  --psd-popover-fg: var(--popover-foreground, #fafafa);
+  --psd-ring: var(--ring, #737373);
+  --psd-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* An app that forces light mode on a dark system. */
+.light .psd-root,
+.psd-root.light {
+  --psd-bg: var(--background, #ffffff);
+  --psd-fg: var(--foreground, #0a0a0a);
+  --psd-card: var(--card, #ffffff);
+  --psd-card-fg: var(--card-foreground, #0a0a0a);
+  --psd-muted: var(--muted, #f5f5f5);
+  --psd-muted-fg: var(--muted-foreground, #737373);
+  --psd-border: var(--border, #e5e5e5);
+  --psd-primary: var(--primary, #171717);
+  --psd-primary-fg: var(--primary-foreground, #fafafa);
+  --psd-secondary: var(--secondary, #f5f5f5);
+  --psd-secondary-fg: var(--secondary-foreground, #171717);
+  --psd-destructive: var(--destructive, #dc2626);
+  --psd-warning: var(--warning, #c2410c);
+  --psd-popover: var(--popover, #ffffff);
+  --psd-popover-fg: var(--popover-foreground, #0a0a0a);
+  --psd-ring: var(--ring, #a3a3a3);
+  --psd-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.03);
+}
+
+.psd-root {
+  --psd-radius: var(--radius, 0.625rem);
+  --psd-font-sans: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --psd-font-mono: var(--font-mono, ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace);
+  --psd-hairline: color-mix(in srgb, var(--psd-border) 70%, transparent);
+  --psd-minimap-node: color-mix(in srgb, var(--psd-fg) 22%, transparent);
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  border: 1px solid var(--psd-border);
+  border-radius: var(--psd-radius);
+  background: var(--psd-bg);
+  color: var(--psd-fg);
+  font-family: var(--psd-font-sans);
+  font-size: 12px;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+}
+
+.psd-root *,
+.psd-root *::before,
+.psd-root *::after {
+  box-sizing: border-box;
+}
+
+/* React Flow, themed with the same tokens */
+.psd-root .react-flow {
+  --xy-background-color: var(--psd-bg);
+  --xy-background-pattern-color: color-mix(in srgb, var(--psd-fg) 16%, transparent);
+  --xy-edge-stroke: color-mix(in srgb, var(--psd-fg) 32%, transparent);
+  --xy-edge-stroke-width: 1.5;
+  --xy-edge-stroke-selected: var(--psd-fg);
+  --xy-connectionline-stroke: var(--psd-muted-fg);
+  --xy-node-background-color: transparent;
+  --xy-node-border: none;
+  --xy-node-boxshadow-hover: none;
+  --xy-node-boxshadow-selected: none;
+  --xy-handle-background-color: var(--psd-primary);
+  --xy-handle-border-color: var(--psd-card);
+  --xy-selection-background-color: color-mix(in srgb, var(--psd-primary) 8%, transparent);
+  --xy-selection-border: 1px solid color-mix(in srgb, var(--psd-primary) 40%, transparent);
+  --xy-resize-background-color: var(--psd-primary);
+  --xy-minimap-background-color: var(--psd-card);
+  --xy-minimap-mask-background-color: color-mix(in srgb, var(--psd-muted) 72%, transparent);
+  --xy-minimap-mask-stroke-color: var(--psd-border);
+  --xy-minimap-node-background-color: var(--psd-minimap-node);
+  --xy-controls-button-background-color: var(--psd-card);
+  --xy-controls-button-background-color-hover: var(--psd-muted);
+  --xy-controls-button-color: var(--psd-fg);
+  --xy-controls-button-color-hover: var(--psd-fg);
+  --xy-controls-button-border-color: var(--psd-border);
+  --xy-controls-box-shadow: var(--psd-shadow);
+  --xy-attribution-background-color: transparent;
+  color: var(--psd-fg);
+}
+
+.psd-root .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--psd-border);
+  border-radius: calc(var(--psd-radius) - 2px);
+}
+
+.psd-root .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid var(--psd-border);
+  border-radius: calc(var(--psd-radius) - 2px);
+  box-shadow: var(--psd-shadow);
+}
+
+.psd-root .react-flow__node {
+  cursor: grab;
+}
+
+.psd-root .react-flow__node.dragging {
+  cursor: grabbing;
+}
+
+.psd-root .react-flow__resize-control.line.psd-resize-line {
+  border-color: var(--psd-primary);
+}
+
+.psd-root .react-flow__resize-control.handle.psd-resize-handle {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--psd-card);
+  border-radius: 2px;
+  background: var(--psd-primary);
+}
+
+/* Table node */
+.psd-node {
+  --psd-node-bg: var(--psd-card);
+  --psd-node-head: var(--psd-muted);
+  --psd-node-border: color-mix(in srgb, var(--psd-fg) 13%, transparent);
+
+  width: 100%;
+  min-height: 100%;
+  border: 1px solid var(--psd-node-border);
+  border-radius: calc(var(--psd-radius) + 2px);
+  background: var(--psd-node-bg);
+  color: var(--psd-card-fg);
+  box-shadow: var(--psd-shadow);
+}
+
+.psd-node-tinted {
+  --psd-node-bg: color-mix(in srgb, var(--psd-node-tint) 9%, var(--psd-card));
+  --psd-node-head: color-mix(in srgb, var(--psd-node-tint) 22%, var(--psd-card));
+  --psd-node-border: color-mix(in srgb, var(--psd-node-tint) 55%, transparent);
+}
+
+.react-flow__node.selected .psd-node {
+  box-shadow: 0 0 0 1px var(--psd-primary), var(--psd-shadow);
+}
+
+.psd-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 37px;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--psd-node-border);
+  border-radius: calc(var(--psd-radius) + 1px) calc(var(--psd-radius) + 1px) 0 0;
+  background: var(--psd-node-head);
+}
+
+.psd-node-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.psd-node-schema {
+  flex-shrink: 0;
+  color: var(--psd-muted-fg);
+  font-family: var(--psd-font-mono);
+  font-size: 10px;
+}
+
+.psd-node-name {
+  overflow: hidden;
+  font-family: var(--psd-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.psd-section-label {
+  height: 22px;
+  padding: 8px 12px 0;
+  color: var(--psd-muted-fg);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.psd-section-label-indexes {
+  height: 26px;
+  padding-top: 12px;
+}
+
+.psd-column {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 24px;
+  padding: 0 12px;
+}
+
+.psd-column + .psd-column {
+  border-top: 1px solid var(--psd-hairline);
+}
+
+.psd-column-main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.psd-column-name {
+  overflow: hidden;
+  font-family: var(--psd-font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.psd-column-pk {
+  font-weight: 600;
+}
+
+.psd-column-meta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.psd-column-type {
+  color: var(--psd-muted-fg);
+  font-family: var(--psd-font-mono);
+  font-size: 10px;
+}
+
+.psd-indexes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0 12px 10px;
+}
+
+.psd-empty {
+  height: 16px;
+  color: var(--psd-muted-fg);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 16px;
+}
+
+.psd-mono {
+  font-family: var(--psd-font-mono);
+}
+
+/* Column handles: visible only where an edge attaches */
+.psd-root .react-flow__handle.psd-handle {
+  width: 7px;
+  height: 7px;
+  min-width: 0;
+  min-height: 0;
+  border: 1.5px solid var(--psd-node-bg, var(--psd-card));
+  background: var(--psd-primary);
+}
+
+.psd-root .react-flow__handle.psd-handle-idle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Badges */
+.psd-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  height: 16px;
+  padding: 0 5px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--psd-font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.psd-badge-primary {
+  background: var(--psd-primary);
+  color: var(--psd-primary-fg);
+}
+
+.psd-badge-warning {
+  background: color-mix(in srgb, var(--psd-warning) 14%, var(--psd-card));
+  color: var(--psd-warning);
+}
+
+.psd-badge-destructive {
+  background: color-mix(in srgb, var(--psd-destructive) 14%, var(--psd-card));
+  color: var(--psd-destructive);
+}
+
+.psd-badge-secondary {
+  border-color: var(--psd-border);
+  background: var(--psd-secondary);
+  color: var(--psd-secondary-fg);
+}
+
+.psd-badge-outline {
+  border-color: var(--psd-border);
+  color: var(--psd-muted-fg);
+}
+
+.psd-badge-solid {
+  background: var(--psd-fg);
+  color: var(--psd-bg);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.psd-badge-tag {
+  opacity: 0.65;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.psd-edge-label {
+  position: absolute;
+  pointer-events: all;
+}
+
+.psd-edge-label .psd-badge {
+  box-shadow: 0 0 0 2px var(--psd-bg);
+}
+
+.psd-edge-label .psd-badge-outline {
+  background: var(--psd-card);
+}
+
+/* Colour picker */
+.psd-picker {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.psd-swatch {
+  display: block;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--psd-fg) 20%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.psd-swatch-trigger {
+  width: 14px;
+  height: 14px;
+  background-image: linear-gradient(
+    135deg,
+    transparent 45%,
+    color-mix(in srgb, var(--psd-fg) 30%, transparent) 45%,
+    color-mix(in srgb, var(--psd-fg) 30%, transparent) 55%,
+    transparent 55%
+  );
+}
+
+.psd-swatch-trigger[style] {
+  background-image: none;
+}
+
+.psd-swatch-option {
+  width: 22px;
+  height: 22px;
+  transition: transform 120ms ease;
+}
+
+.psd-swatch-option:hover {
+  transform: scale(1.12);
+}
+
+.psd-swatch-option[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--psd-popover), 0 0 0 3px var(--psd-fg);
+}
+
+.psd-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: -6px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--psd-border);
+  border-radius: var(--psd-radius);
+  background: var(--psd-popover);
+  color: var(--psd-popover-fg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14), var(--psd-shadow);
+  cursor: default;
+}
+
+.psd-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 22px);
+  gap: 8px;
+}
+
+.psd-link-button {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--psd-muted-fg);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.psd-link-button:hover {
+  color: var(--psd-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Panels on the canvas */
+.psd-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: min(640px, calc(100% - 200px));
+  padding: 5px 6px;
+  border: 1px solid var(--psd-border);
+  border-radius: var(--psd-radius);
+  background: var(--psd-card);
+  box-shadow: var(--psd-shadow);
+}
+
+.psd-panel-label {
+  padding: 0 4px 0 2px;
+  color: var(--psd-muted-fg);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.psd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--psd-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--psd-muted-fg);
+  font-family: var(--psd-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.psd-chip:hover {
+  border-color: color-mix(in srgb, var(--psd-fg) 30%, transparent);
+  color: var(--psd-fg);
+}
+
+.psd-chip[aria-pressed="true"] {
+  border-color: var(--psd-primary);
+  background: var(--psd-primary);
+  color: var(--psd-primary-fg);
+}
+
+.psd-chip[aria-pressed="false"] {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--psd-muted-fg) 60%, transparent);
+}
+
+.psd-chip-count {
+  opacity: 0.6;
+  font-size: 10px;
+}
+
+.psd-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--psd-border);
+  border-radius: calc(var(--psd-radius) - 2px);
+  background: var(--psd-card);
+  color: var(--psd-fg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--psd-shadow);
+  cursor: pointer;
+}
+
+.psd-button:hover {
+  background: var(--psd-muted);
+}
+
+.psd-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.psd-root button:focus-visible {
+  outline: 2px solid var(--psd-ring);
+  outline-offset: 2px;
+}

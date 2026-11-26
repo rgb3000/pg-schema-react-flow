@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+
+  // oxlint rather than ESLint: it parses TypeScript itself and has no `typescript`
+  // peer dependency, so it keeps working across TypeScript major upgrades.
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": ["dist-demo/**"],
+  "rules": {
+    "unicorn/filename-case": "off",
+    // TypeScript's own `noUnusedLocals` already covers this.
+    "typescript/no-unused-vars": "off",
+    // `any` disables checking silently; `unknown` plus a narrowing step is always available.
+    "typescript/no-explicit-any": "error",
+    "react/rules-of-hooks": "error"
+  }
+}
