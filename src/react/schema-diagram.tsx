@@ -7,8 +7,12 @@ import {
   ReactFlowProvider,
   useNodesState,
   useReactFlow,
+  useStore,
+  ViewportPortal,
   type Node,
+  type FitViewOptions,
   type NodeChange,
+  type ReactFlowState,
 } from "@xyflow/react"
 import {
   useCallback,
@@ -29,18 +33,22 @@ import { handleId, TableNode, type HandleSide, type TableNodeData, type TableNod
 export type SchemaDiagramProps = {
   snapshot: SchemaSnapshot
   /** Initial layout. Read once on mount; the diagram is uncontrolled after that. */
-  layout?: DiagramLayout
+  layout?: DiagramLayout | undefined
   /** Called (debounced) with the full layout after drag, resize, colour change and reset. */
-  onLayoutChange?: (layout: DiagramLayout) => void
-  labels?: Partial<SchemaDiagramLabels>
-  className?: string
-  style?: CSSProperties
+  onLayoutChange?: ((layout: DiagramLayout) => void) | undefined
+  labels?: Partial<SchemaDiagramLabels> | undefined
+  className?: string | undefined
+  style?: CSSProperties | undefined
 }
 
 const nodeTypes = { table: TableNode }
 const edgeTypes = { relation: RelationEdge }
 const SAVE_DELAY = 500
 const EMPTY_LAYOUT: DiagramLayout = { positions: {}, colors: {} }
+// Pixel padding per side (React Flow 12.5+): the top leaves room for the panels.
+const FIT_VIEW: FitViewOptions = {
+  padding: { top: "64px", right: "32px", bottom: "32px", left: "32px" },
+}
 
 const subscribeNothing = () => () => {}
 
@@ -231,7 +239,7 @@ function DiagramCanvas({ snapshot, layout, onLayoutChange, labels: labelOverride
         })
       )
       // Wait for the nodes to render before framing them.
-      requestAnimationFrame(() => void fitView({ duration: 200 }))
+      requestAnimationFrame(() => void fitView({ ...FIT_VIEW, duration: 200 }))
     },
     [hiddenSchemas, setNodes, fitView]
   )
@@ -253,7 +261,7 @@ function DiagramCanvas({ snapshot, layout, onLayoutChange, labels: labelOverride
       return next
     })
     scheduleReport()
-    requestAnimationFrame(() => void fitView({ duration: 200 }))
+    requestAnimationFrame(() => void fitView({ ...FIT_VIEW, duration: 200 }))
   }, [snapshot, setNodes, scheduleReport, fitView])
 
   const edges = useMemo<RelationEdgeType[]>(() => {
@@ -298,11 +306,13 @@ function DiagramCanvas({ snapshot, layout, onLayoutChange, labels: labelOverride
       nodesConnectable={false}
       edgesFocusable={false}
       fitView
+      fitViewOptions={FIT_VIEW}
       minZoom={0.05}
       maxZoom={2}
       proOptions={{ hideAttribution: true }}
     >
       <Background gap={20} size={1} />
+      {showSchema && <SchemaGroups nodes={nodes} />}
       <Controls showInteractive={false} />
       <MiniMap pannable zoomable nodeColor={minimapColor} nodeBorderRadius={4} />
       {showSchema && (
@@ -334,6 +344,52 @@ function DiagramCanvas({ snapshot, layout, onLayoutChange, labels: labelOverride
         </button>
       </Panel>
     </ReactFlow>
+  )
+}
+
+const GROUP_PAD = 28
+const GROUP_LABEL = 30
+const zoomOf = (state: ReactFlowState) => state.transform[2]
+
+/** A faint labelled box behind the tables of each schema; it follows drags. */
+function SchemaGroups({ nodes }: { nodes: TableNodeType[] }) {
+  // The label keeps a readable size on screen when zoomed far out.
+  const zoom = useStore(zoomOf)
+  const labelSize = Math.min(64, Math.max(15, 13 / zoom))
+  const boxes = new Map<string, { x1: number; y1: number; x2: number; y2: number }>()
+  for (const node of nodes) {
+    if (node.hidden) continue
+    const width = node.measured?.width ?? node.width ?? NODE_WIDTH
+    const height = node.measured?.height ?? node.height ?? 0
+    const { x, y } = node.position
+    const schema = node.data.table.schema
+    const box = boxes.get(schema)
+    if (!box) boxes.set(schema, { x1: x, y1: y, x2: x + width, y2: y + height })
+    else {
+      box.x1 = Math.min(box.x1, x)
+      box.y1 = Math.min(box.y1, y)
+      box.x2 = Math.max(box.x2, x + width)
+      box.y2 = Math.max(box.y2, y + height)
+    }
+  }
+  return (
+    <ViewportPortal>
+      {[...boxes].map(([schema, box]) => (
+        <div
+          key={schema}
+          className="psd-group"
+          style={{
+            transform: `translate(${box.x1 - GROUP_PAD}px, ${box.y1 - GROUP_PAD - GROUP_LABEL}px)`,
+            width: box.x2 - box.x1 + GROUP_PAD * 2,
+            height: box.y2 - box.y1 + GROUP_PAD * 2 + GROUP_LABEL,
+          }}
+        >
+          <span className="psd-group-label" style={{ fontSize: labelSize }}>
+            {schema}
+          </span>
+        </div>
+      ))}
+    </ViewportPortal>
   )
 }
 

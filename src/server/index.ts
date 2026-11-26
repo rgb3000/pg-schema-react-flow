@@ -19,9 +19,9 @@ export type QueryFn = (
 
 export type IntrospectOptions = {
   /** Only these schemas. Default: every schema except the system ones. */
-  schemas?: string[]
+  schemas?: string[] | undefined
   /** Leave these schemas out (applied after `schemas`). */
-  excludeSchemas?: string[]
+  excludeSchemas?: string[] | undefined
 }
 
 /**

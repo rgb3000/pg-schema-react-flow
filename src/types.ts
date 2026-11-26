@@ -57,8 +57,8 @@ export type SchemaSnapshot = {
 export type TablePosition = {
   x: number
   y: number
-  width?: number
-  height?: number
+  width?: number | undefined
+  height?: number | undefined
 }
 
 /** What the diagram reports and accepts back. Keys are table ids. */

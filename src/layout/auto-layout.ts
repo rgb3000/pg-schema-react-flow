@@ -1,5 +1,5 @@
 import { graphlib, layout } from "@dagrejs/dagre"
-import type { SchemaRelation, SchemaSnapshot, SchemaTable } from "../types"
+import type { SchemaRelation, SchemaSnapshot, SchemaTable, TablePosition } from "../types"
 
 // Geometry of a table node; keep in step with styles.css.
 export const NODE_WIDTH = 280
@@ -25,7 +25,7 @@ type Block = { width: number; height: number; positions: Map<string, Point> }
 
 const NODE_GAP = 40 // between tables inside a block
 const BLOCK_GAP = 80 // between blocks of one schema
-const SCHEMA_GAP = 200 // between schemas
+const SCHEMA_GAP = 260 // between schemas (room for the group boxes)
 const RANK_GAP = 160 // dagre rank separation, leaves room for edge labels
 
 /**
@@ -214,7 +214,7 @@ const MISSING_GAP = 160
  */
 export function mergeLayout(
   snapshot: SchemaSnapshot,
-  saved: Record<string, { x: number; y: number; width?: number; height?: number }>
+  saved: Record<string, TablePosition | undefined>
 ): Record<string, Point> {
   const known = snapshot.tables.filter((t) => saved[t.id])
   if (known.length === 0) return computeAutoLayout(snapshot)

@@ -190,6 +190,34 @@
   background: var(--psd-primary);
 }
 
+/* Schema groups (only with more than one schema) */
+.psd-root .react-flow__viewport-portal {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.psd-group {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px dashed color-mix(in srgb, var(--psd-fg) 16%, transparent);
+  border-radius: calc(var(--psd-radius) + 10px);
+  background: color-mix(in srgb, var(--psd-muted) 35%, transparent);
+}
+
+.psd-group-label {
+  position: absolute;
+  bottom: calc(100% - 22px);
+  left: 20px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--psd-muted-fg);
+  font-family: var(--psd-font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 /* Table node */
 .psd-node {
   --psd-node-bg: var(--psd-card);
