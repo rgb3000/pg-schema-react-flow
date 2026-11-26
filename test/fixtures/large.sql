@@ -1,4 +1,5 @@
--- Large fixture: a made-up commerce and content platform, 90 tables in six
+-- Large fixture: a made-up commerce and content platform, 89 tables plus one
+-- partition (90 in the snapshot) in six
 -- schemas, with cross-schema, composite and self-referencing foreign keys.
 CREATE SCHEMA auth;
 CREATE SCHEMA billing;

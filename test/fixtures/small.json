@@ -1,0 +1,547 @@
+{
+  "tables": [
+    {
+      "id": "public.categories",
+      "schema": "public",
+      "name": "categories",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('public.categories_id_seq'::regclass)"
+        },
+        {
+          "name": "parent_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "slug",
+          "type": "varchar",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "categories_slug_key",
+          "columns": [
+            "slug"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "public.comments",
+      "schema": "public",
+      "name": "comments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "post_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "author_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "reply_to",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "comments_post_idx",
+          "columns": [
+            "post_id",
+            "created_at"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "public.post_tags",
+      "schema": "public",
+      "name": "post_tags",
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "tag_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "post_tags_tag_idx",
+          "columns": [
+            "tag_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "public.posts",
+      "schema": "public",
+      "name": "posts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "author_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "category_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "post_status",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'draft'::public.post_status"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'{}'::jsonb"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "posts_author_published_idx",
+          "columns": [
+            "author_id",
+            "published_at"
+          ],
+          "unique": false
+        },
+        {
+          "name": "posts_lower_title_idx",
+          "columns": [
+            "lower(title)"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "public.profiles",
+      "schema": "public",
+      "name": "profiles",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "bio",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "avatar_url",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "links",
+          "type": "text[]",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'{}'::text[]"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.sessions",
+      "schema": "public",
+      "name": "sessions",
+      "columns": [
+        {
+          "name": "token",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "user_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "user_agent",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sessions_user_idx",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "public.tags",
+      "schema": "public",
+      "name": "tags",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('public.tags_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "tags_name_key",
+          "columns": [
+            "name"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "public.users",
+      "schema": "public",
+      "name": "users",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "users_email_key",
+          "columns": [
+            "email"
+          ],
+          "unique": true
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "public.categories/categories_parent_id_fkey",
+      "name": "categories_parent_id_fkey",
+      "fromTable": "public.categories",
+      "fromColumns": [
+        "parent_id"
+      ],
+      "toTable": "public.categories",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.comments/comments_author_id_fkey",
+      "name": "comments_author_id_fkey",
+      "fromTable": "public.comments",
+      "fromColumns": [
+        "author_id"
+      ],
+      "toTable": "public.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.comments/comments_post_id_fkey",
+      "name": "comments_post_id_fkey",
+      "fromTable": "public.comments",
+      "fromColumns": [
+        "post_id"
+      ],
+      "toTable": "public.posts",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.comments/comments_reply_to_fkey",
+      "name": "comments_reply_to_fkey",
+      "fromTable": "public.comments",
+      "fromColumns": [
+        "reply_to"
+      ],
+      "toTable": "public.comments",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.post_tags/post_tags_post_id_fkey",
+      "name": "post_tags_post_id_fkey",
+      "fromTable": "public.post_tags",
+      "fromColumns": [
+        "post_id"
+      ],
+      "toTable": "public.posts",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.post_tags/post_tags_tag_id_fkey",
+      "name": "post_tags_tag_id_fkey",
+      "fromTable": "public.post_tags",
+      "fromColumns": [
+        "tag_id"
+      ],
+      "toTable": "public.tags",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.posts/posts_author_id_fkey",
+      "name": "posts_author_id_fkey",
+      "fromTable": "public.posts",
+      "fromColumns": [
+        "author_id"
+      ],
+      "toTable": "public.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "RESTRICT",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.posts/posts_category_id_fkey",
+      "name": "posts_category_id_fkey",
+      "fromTable": "public.posts",
+      "fromColumns": [
+        "category_id"
+      ],
+      "toTable": "public.categories",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.profiles/profiles_user_id_fkey",
+      "name": "profiles_user_id_fkey",
+      "fromTable": "public.profiles",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "public.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.sessions/sessions_user_id_fkey",
+      "name": "sessions_user_id_fkey",
+      "fromTable": "public.sessions",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "public.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    }
+  ]
+}

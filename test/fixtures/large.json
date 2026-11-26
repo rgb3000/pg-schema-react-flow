@@ -1,0 +1,5489 @@
+{
+  "tables": [
+    {
+      "id": "auth.api_keys",
+      "schema": "auth",
+      "name": "api_keys",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "organisation_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "prefix",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "hash",
+          "type": "bytea",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "scopes",
+          "type": "text[]",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'{}'::text[]"
+        },
+        {
+          "name": "last_used_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "api_keys_prefix_key",
+          "columns": [
+            "prefix"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "auth.audit_events",
+      "schema": "auth",
+      "name": "audit_events",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "actor_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "payload",
+          "type": "jsonb",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "audit_events_created_idx",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "auth.identities",
+      "schema": "auth",
+      "name": "identities",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "identities_provider_subject_key",
+          "columns": [
+            "provider",
+            "subject"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "auth.memberships",
+      "schema": "auth",
+      "name": "memberships",
+      "columns": [
+        {
+          "name": "organisation_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'member'::text"
+        },
+        {
+          "name": "joined_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "memberships_user_idx",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "auth.organisations",
+      "schema": "auth",
+      "name": "organisations",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "organisations_slug_key",
+          "columns": [
+            "slug"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "auth.password_resets",
+      "schema": "auth",
+      "name": "password_resets",
+      "columns": [
+        {
+          "name": "token",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "auth.permissions",
+      "schema": "auth",
+      "name": "permissions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('auth.permissions_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "permissions_code_key",
+          "columns": [
+            "code"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "auth.role_permissions",
+      "schema": "auth",
+      "name": "role_permissions",
+      "columns": [
+        {
+          "name": "role_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "permission_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "auth.roles",
+      "schema": "auth",
+      "name": "roles",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('auth.roles_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "roles_name_key",
+          "columns": [
+            "name"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "auth.sessions",
+      "schema": "auth",
+      "name": "sessions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "ip",
+          "type": "inet",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "user_agent",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "sessions_user_idx",
+          "columns": [
+            "user_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "auth.user_roles",
+      "schema": "auth",
+      "name": "user_roles",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "role_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "auth.users",
+      "schema": "auth",
+      "name": "users",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "email_verified_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "password_hash",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "locale",
+          "type": "varchar",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'en'::character varying"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "users_email_key",
+          "columns": [
+            "email"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "billing.accounts",
+      "schema": "billing",
+      "name": "accounts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "organisation_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "provider_customer_id",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "currency",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'EUR'::bpchar"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "accounts_organisation_id_key",
+          "columns": [
+            "organisation_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "accounts_provider_customer_id_key",
+          "columns": [
+            "provider_customer_id"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "billing.credit_notes",
+      "schema": "billing",
+      "name": "credit_notes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "invoice_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "amount_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.discounts",
+      "schema": "billing",
+      "name": "discounts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('billing.discounts_id_seq'::regclass)"
+        },
+        {
+          "name": "subscription_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "percent_off",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.exchange_rates",
+      "schema": "billing",
+      "name": "exchange_rates",
+      "columns": [
+        {
+          "name": "base",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "quote",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "day",
+          "type": "date",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "rate",
+          "type": "numeric",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.invoice_lines",
+      "schema": "billing",
+      "name": "invoice_lines",
+      "columns": [
+        {
+          "name": "invoice_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "line_no",
+          "type": "int2",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "amount_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "tax_class_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.invoices",
+      "schema": "billing",
+      "name": "invoices",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "subscription_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "number",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "total_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "issued_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        },
+        {
+          "name": "due_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "invoices_number_key",
+          "columns": [
+            "number"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "billing.payment_methods",
+      "schema": "billing",
+      "name": "payment_methods",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "last4",
+          "type": "bpchar",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "expires_on",
+          "type": "date",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.payments",
+      "schema": "billing",
+      "name": "payments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "invoice_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "payment_method_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "amount_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "provider_ref",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "payments_provider_ref_key",
+          "columns": [
+            "provider_ref"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "billing.plans",
+      "schema": "billing",
+      "name": "plans",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('billing.plans_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "monthly_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "features",
+          "type": "text[]",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'{}'::text[]"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "plans_code_key",
+          "columns": [
+            "code"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "billing.refunds",
+      "schema": "billing",
+      "name": "refunds",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "payment_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "return_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "amount_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.subscriptions",
+      "schema": "billing",
+      "name": "subscriptions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "plan_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "current_period_end",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "cancelled_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "subscriptions_account_idx",
+          "columns": [
+            "account_id"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "billing.tax_ids",
+      "schema": "billing",
+      "name": "tax_ids",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.usage_records",
+      "schema": "billing",
+      "name": "usage_records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "subscription_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "metric",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "recorded_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.usage_records_2026",
+      "schema": "billing",
+      "name": "usage_records_2026",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "subscription_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "metric",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "recorded_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "billing.webhook_events",
+      "schema": "billing",
+      "name": "webhook_events",
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "type",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "payload",
+          "type": "jsonb",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "received_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        },
+        {
+          "name": "processed_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.attribute_values",
+      "schema": "catalog",
+      "name": "attribute_values",
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "attribute_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.attributes",
+      "schema": "catalog",
+      "name": "attributes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('catalog.attributes_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "attributes_code_key",
+          "columns": [
+            "code"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "catalog.brands",
+      "schema": "catalog",
+      "name": "brands",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('catalog.brands_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "website",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "brands_name_key",
+          "columns": [
+            "name"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "catalog.categories",
+      "schema": "catalog",
+      "name": "categories",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('catalog.categories_id_seq'::regclass)"
+        },
+        {
+          "name": "parent_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "categories_slug_key",
+          "columns": [
+            "slug"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "catalog.collection_products",
+      "schema": "catalog",
+      "name": "collection_products",
+      "columns": [
+        {
+          "name": "collection_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.collections",
+      "schema": "catalog",
+      "name": "collections",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('catalog.collections_id_seq'::regclass)"
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "collections_slug_key",
+          "columns": [
+            "slug"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "catalog.import_batches",
+      "schema": "catalog",
+      "name": "import_batches",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "rows_total",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.prices",
+      "schema": "catalog",
+      "name": "prices",
+      "columns": [
+        {
+          "name": "variant_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "currency",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "amount_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "valid_from",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.product_images",
+      "schema": "catalog",
+      "name": "product_images",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "alt",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.product_tax",
+      "schema": "catalog",
+      "name": "product_tax",
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "tax_class_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.products",
+      "schema": "catalog",
+      "name": "products",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "brand_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "category_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "sku",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "is_active",
+          "type": "bool",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "true"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "products_category_idx",
+          "columns": [
+            "category_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "products_sku_key",
+          "columns": [
+            "sku"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "catalog.reviews",
+      "schema": "catalog",
+      "name": "reviews",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "author_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "rating",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "reviews_product_idx",
+          "columns": [
+            "product_id",
+            "created_at"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "catalog.stock_levels",
+      "schema": "catalog",
+      "name": "stock_levels",
+      "columns": [
+        {
+          "name": "warehouse_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "variant_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "on_hand",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        },
+        {
+          "name": "reserved",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.supplier_variants",
+      "schema": "catalog",
+      "name": "supplier_variants",
+      "columns": [
+        {
+          "name": "supplier_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "variant_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "supplier_sku",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "cost_cents",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.suppliers",
+      "schema": "catalog",
+      "name": "suppliers",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('catalog.suppliers_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "country",
+          "type": "bpchar",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.tax_classes",
+      "schema": "catalog",
+      "name": "tax_classes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('catalog.tax_classes_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "rate",
+          "type": "numeric",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "catalog.variants",
+      "schema": "catalog",
+      "name": "variants",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "sku",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "options",
+          "type": "jsonb",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "weight_grams",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "variants_sku_key",
+          "columns": [
+            "sku"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "catalog.warehouses",
+      "schema": "catalog",
+      "name": "warehouses",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('catalog.warehouses_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "warehouses_code_key",
+          "columns": [
+            "code"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "content.article_media",
+      "schema": "content",
+      "name": "article_media",
+      "columns": [
+        {
+          "name": "article_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "media_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.article_products",
+      "schema": "content",
+      "name": "article_products",
+      "columns": [
+        {
+          "name": "article_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.article_tags",
+      "schema": "content",
+      "name": "article_tags",
+      "columns": [
+        {
+          "name": "article_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "tag_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.articles",
+      "schema": "content",
+      "name": "articles",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "author_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "summary",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "articles_published_idx",
+          "columns": [
+            "published_at"
+          ],
+          "unique": false
+        },
+        {
+          "name": "articles_slug_key",
+          "columns": [
+            "slug"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "content.authors",
+      "schema": "content",
+      "name": "authors",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('content.authors_id_seq'::regclass)"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "bio",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "authors_user_id_key",
+          "columns": [
+            "user_id"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "content.comments",
+      "schema": "content",
+      "name": "comments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "article_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.media",
+      "schema": "content",
+      "name": "media",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "uploaded_by",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "storage_key",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "mime_type",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "bytes",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "width",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "media_storage_key_key",
+          "columns": [
+            "storage_key"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "content.menu_items",
+      "schema": "content",
+      "name": "menu_items",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('content.menu_items_id_seq'::regclass)"
+        },
+        {
+          "name": "menu_id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "page_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "position",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.menus",
+      "schema": "content",
+      "name": "menus",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('content.menus_id_seq'::regclass)"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "menus_code_key",
+          "columns": [
+            "code"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "content.page_revisions",
+      "schema": "content",
+      "name": "page_revisions",
+      "columns": [
+        {
+          "name": "page_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "revision",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "author_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.pages",
+      "schema": "content",
+      "name": "pages",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "parent_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "pages_parent_id_slug_key",
+          "columns": [
+            "parent_id",
+            "slug"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "content.redirects",
+      "schema": "content",
+      "name": "redirects",
+      "columns": [
+        {
+          "name": "from_path",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "to_path",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "301"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.search_documents",
+      "schema": "content",
+      "name": "search_documents",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "article_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "page_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "tsv",
+          "type": "tsvector",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "content.tags",
+      "schema": "content",
+      "name": "tags",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "nextval('content.tags_id_seq'::regclass)"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "tags_name_key",
+          "columns": [
+            "name"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "content.translations",
+      "schema": "content",
+      "name": "translations",
+      "columns": [
+        {
+          "name": "locale",
+          "type": "varchar",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.exports",
+      "schema": "ops",
+      "name": "exports",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "requested_by",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "storage_key",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.feature_flags",
+      "schema": "ops",
+      "name": "feature_flags",
+      "columns": [
+        {
+          "name": "key",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "false"
+        },
+        {
+          "name": "rollout_percent",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.flag_overrides",
+      "schema": "ops",
+      "name": "flag_overrides",
+      "columns": [
+        {
+          "name": "flag_key",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "organisation_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.health_checks",
+      "schema": "ops",
+      "name": "health_checks",
+      "columns": [
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "checked_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "now()"
+        },
+        {
+          "name": "ok",
+          "type": "bool",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "detail",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.import_errors",
+      "schema": "ops",
+      "name": "import_errors",
+      "columns": [
+        {
+          "name": "batch_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "row_no",
+          "type": "int4",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.job_failures",
+      "schema": "ops",
+      "name": "job_failures",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "error",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "failed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.jobs",
+      "schema": "ops",
+      "name": "jobs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "queue",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "payload",
+          "type": "jsonb",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "attempts",
+          "type": "int2",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        },
+        {
+          "name": "run_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        },
+        {
+          "name": "locked_by",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "locked_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "jobs_queue_run_idx",
+          "columns": [
+            "queue",
+            "run_at"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "ops.migrations",
+      "schema": "ops",
+      "name": "migrations",
+      "columns": [
+        {
+          "name": "version",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.outbox",
+      "schema": "ops",
+      "name": "outbox",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "topic",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "payload",
+          "type": "jsonb",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        },
+        {
+          "name": "published_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.rate_limits",
+      "schema": "ops",
+      "name": "rate_limits",
+      "columns": [
+        {
+          "name": "bucket",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "window_start",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "hits",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "0"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.schedule_runs",
+      "schema": "ops",
+      "name": "schedule_runs",
+      "columns": [
+        {
+          "name": "schedule_name",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "job_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.schedules",
+      "schema": "ops",
+      "name": "schedules",
+      "columns": [
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "cron",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "queue",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "true"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.webhook_deliveries",
+      "schema": "ops",
+      "name": "webhook_deliveries",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "endpoint_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "outbox_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "status_code",
+          "type": "int2",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "attempted_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "ops.webhook_endpoints",
+      "schema": "ops",
+      "name": "webhook_endpoints",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "organisation_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "secret",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "events",
+          "type": "text[]",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.addresses",
+      "schema": "public",
+      "name": "addresses",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "customer_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "line1",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "line2",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "city",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "postcode",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "country",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.cart_items",
+      "schema": "public",
+      "name": "cart_items",
+      "columns": [
+        {
+          "name": "cart_id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "variant_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "1"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.carts",
+      "schema": "public",
+      "name": "carts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "customer_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "currency",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'EUR'::bpchar"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.coupons",
+      "schema": "public",
+      "name": "coupons",
+      "columns": [
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "percent_off",
+          "type": "int2",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "amount_off_cents",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "valid_until",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.customers",
+      "schema": "public",
+      "name": "customers",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "organisation_id",
+          "type": "uuid",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "customers_lower_email_idx",
+          "columns": [
+            "lower(email)"
+          ],
+          "unique": false
+        },
+        {
+          "name": "customers_user_id_key",
+          "columns": [
+            "user_id"
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "public.newsletter_subscribers",
+      "schema": "public",
+      "name": "newsletter_subscribers",
+      "columns": [
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "confirmed_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "topics",
+          "type": "text[]",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'{}'::text[]"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.order_coupons",
+      "schema": "public",
+      "name": "order_coupons",
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "coupon_code",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.order_items",
+      "schema": "public",
+      "name": "order_items",
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "line_no",
+          "type": "int2",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "variant_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "unit_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.orders",
+      "schema": "public",
+      "name": "orders",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "customer_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "shipping_address_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "billing_address_id",
+          "type": "int8",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'pending'::text"
+        },
+        {
+          "name": "total_cents",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "currency",
+          "type": "bpchar",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "placed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "orders_customer_placed_idx",
+          "columns": [
+            "customer_id",
+            "placed_at"
+          ],
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "public.return_items",
+      "schema": "public",
+      "name": "return_items",
+      "columns": [
+        {
+          "name": "return_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "line_no",
+          "type": "int2",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.returns",
+      "schema": "public",
+      "name": "returns",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.settings",
+      "schema": "public",
+      "name": "settings",
+      "columns": [
+        {
+          "name": "key",
+          "type": "text",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "jsonb",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.shipment_items",
+      "schema": "public",
+      "name": "shipment_items",
+      "columns": [
+        {
+          "name": "shipment_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "line_no",
+          "type": "int2",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "quantity",
+          "type": "int4",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.shipments",
+      "schema": "public",
+      "name": "shipments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "order_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "warehouse_id",
+          "type": "int4",
+          "nullable": true,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "carrier",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "tracking_no",
+          "type": "text",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "shipped_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "isPk": false,
+          "isFk": false,
+          "default": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.wishlist_items",
+      "schema": "public",
+      "name": "wishlist_items",
+      "columns": [
+        {
+          "name": "wishlist_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "product_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "added_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "id": "public.wishlists",
+      "schema": "public",
+      "name": "wishlists",
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": true,
+          "isFk": false,
+          "default": null
+        },
+        {
+          "name": "customer_id",
+          "type": "int8",
+          "nullable": false,
+          "isPk": false,
+          "isFk": true,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "isPk": false,
+          "isFk": false,
+          "default": "'Wishlist'::text"
+        }
+      ],
+      "indexes": []
+    }
+  ],
+  "relations": [
+    {
+      "id": "auth.api_keys/api_keys_created_by_fkey",
+      "name": "api_keys_created_by_fkey",
+      "fromTable": "auth.api_keys",
+      "fromColumns": [
+        "created_by"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.api_keys/api_keys_organisation_id_fkey",
+      "name": "api_keys_organisation_id_fkey",
+      "fromTable": "auth.api_keys",
+      "fromColumns": [
+        "organisation_id"
+      ],
+      "toTable": "auth.organisations",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.audit_events/audit_events_actor_id_fkey",
+      "name": "audit_events_actor_id_fkey",
+      "fromTable": "auth.audit_events",
+      "fromColumns": [
+        "actor_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.identities/identities_user_id_fkey",
+      "name": "identities_user_id_fkey",
+      "fromTable": "auth.identities",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.memberships/memberships_organisation_id_fkey",
+      "name": "memberships_organisation_id_fkey",
+      "fromTable": "auth.memberships",
+      "fromColumns": [
+        "organisation_id"
+      ],
+      "toTable": "auth.organisations",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.memberships/memberships_user_id_fkey",
+      "name": "memberships_user_id_fkey",
+      "fromTable": "auth.memberships",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.password_resets/password_resets_user_id_fkey",
+      "name": "password_resets_user_id_fkey",
+      "fromTable": "auth.password_resets",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.role_permissions/role_permissions_permission_id_fkey",
+      "name": "role_permissions_permission_id_fkey",
+      "fromTable": "auth.role_permissions",
+      "fromColumns": [
+        "permission_id"
+      ],
+      "toTable": "auth.permissions",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.role_permissions/role_permissions_role_id_fkey",
+      "name": "role_permissions_role_id_fkey",
+      "fromTable": "auth.role_permissions",
+      "fromColumns": [
+        "role_id"
+      ],
+      "toTable": "auth.roles",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.sessions/sessions_user_id_fkey",
+      "name": "sessions_user_id_fkey",
+      "fromTable": "auth.sessions",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.user_roles/user_roles_role_id_fkey",
+      "name": "user_roles_role_id_fkey",
+      "fromTable": "auth.user_roles",
+      "fromColumns": [
+        "role_id"
+      ],
+      "toTable": "auth.roles",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "RESTRICT",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "auth.user_roles/user_roles_user_id_fkey",
+      "name": "user_roles_user_id_fkey",
+      "fromTable": "auth.user_roles",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.accounts/accounts_organisation_id_fkey",
+      "name": "accounts_organisation_id_fkey",
+      "fromTable": "billing.accounts",
+      "fromColumns": [
+        "organisation_id"
+      ],
+      "toTable": "auth.organisations",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.credit_notes/credit_notes_invoice_id_fkey",
+      "name": "credit_notes_invoice_id_fkey",
+      "fromTable": "billing.credit_notes",
+      "fromColumns": [
+        "invoice_id"
+      ],
+      "toTable": "billing.invoices",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.discounts/discounts_subscription_id_fkey",
+      "name": "discounts_subscription_id_fkey",
+      "fromTable": "billing.discounts",
+      "fromColumns": [
+        "subscription_id"
+      ],
+      "toTable": "billing.subscriptions",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.invoice_lines/invoice_lines_invoice_id_fkey",
+      "name": "invoice_lines_invoice_id_fkey",
+      "fromTable": "billing.invoice_lines",
+      "fromColumns": [
+        "invoice_id"
+      ],
+      "toTable": "billing.invoices",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.invoice_lines/invoice_lines_tax_class_id_fkey",
+      "name": "invoice_lines_tax_class_id_fkey",
+      "fromTable": "billing.invoice_lines",
+      "fromColumns": [
+        "tax_class_id"
+      ],
+      "toTable": "catalog.tax_classes",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.invoices/invoices_account_id_fkey",
+      "name": "invoices_account_id_fkey",
+      "fromTable": "billing.invoices",
+      "fromColumns": [
+        "account_id"
+      ],
+      "toTable": "billing.accounts",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "RESTRICT",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.invoices/invoices_order_id_fkey",
+      "name": "invoices_order_id_fkey",
+      "fromTable": "billing.invoices",
+      "fromColumns": [
+        "order_id"
+      ],
+      "toTable": "public.orders",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.invoices/invoices_subscription_id_fkey",
+      "name": "invoices_subscription_id_fkey",
+      "fromTable": "billing.invoices",
+      "fromColumns": [
+        "subscription_id"
+      ],
+      "toTable": "billing.subscriptions",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.payment_methods/payment_methods_account_id_fkey",
+      "name": "payment_methods_account_id_fkey",
+      "fromTable": "billing.payment_methods",
+      "fromColumns": [
+        "account_id"
+      ],
+      "toTable": "billing.accounts",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.payments/payments_invoice_id_fkey",
+      "name": "payments_invoice_id_fkey",
+      "fromTable": "billing.payments",
+      "fromColumns": [
+        "invoice_id"
+      ],
+      "toTable": "billing.invoices",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.payments/payments_order_id_fkey",
+      "name": "payments_order_id_fkey",
+      "fromTable": "billing.payments",
+      "fromColumns": [
+        "order_id"
+      ],
+      "toTable": "public.orders",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.payments/payments_payment_method_id_fkey",
+      "name": "payments_payment_method_id_fkey",
+      "fromTable": "billing.payments",
+      "fromColumns": [
+        "payment_method_id"
+      ],
+      "toTable": "billing.payment_methods",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.refunds/refunds_payment_id_fkey",
+      "name": "refunds_payment_id_fkey",
+      "fromTable": "billing.refunds",
+      "fromColumns": [
+        "payment_id"
+      ],
+      "toTable": "billing.payments",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.refunds/refunds_return_id_fkey",
+      "name": "refunds_return_id_fkey",
+      "fromTable": "billing.refunds",
+      "fromColumns": [
+        "return_id"
+      ],
+      "toTable": "public.returns",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.subscriptions/subscriptions_account_id_fkey",
+      "name": "subscriptions_account_id_fkey",
+      "fromTable": "billing.subscriptions",
+      "fromColumns": [
+        "account_id"
+      ],
+      "toTable": "billing.accounts",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.subscriptions/subscriptions_plan_id_fkey",
+      "name": "subscriptions_plan_id_fkey",
+      "fromTable": "billing.subscriptions",
+      "fromColumns": [
+        "plan_id"
+      ],
+      "toTable": "billing.plans",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.tax_ids/tax_ids_account_id_fkey",
+      "name": "tax_ids_account_id_fkey",
+      "fromTable": "billing.tax_ids",
+      "fromColumns": [
+        "account_id"
+      ],
+      "toTable": "billing.accounts",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "billing.usage_records/usage_records_subscription_id_fkey",
+      "name": "usage_records_subscription_id_fkey",
+      "fromTable": "billing.usage_records",
+      "fromColumns": [
+        "subscription_id"
+      ],
+      "toTable": "billing.subscriptions",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.attribute_values/attribute_values_attribute_id_fkey",
+      "name": "attribute_values_attribute_id_fkey",
+      "fromTable": "catalog.attribute_values",
+      "fromColumns": [
+        "attribute_id"
+      ],
+      "toTable": "catalog.attributes",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.attribute_values/attribute_values_product_id_fkey",
+      "name": "attribute_values_product_id_fkey",
+      "fromTable": "catalog.attribute_values",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.categories/categories_parent_id_fkey",
+      "name": "categories_parent_id_fkey",
+      "fromTable": "catalog.categories",
+      "fromColumns": [
+        "parent_id"
+      ],
+      "toTable": "catalog.categories",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.collection_products/collection_products_collection_id_fkey",
+      "name": "collection_products_collection_id_fkey",
+      "fromTable": "catalog.collection_products",
+      "fromColumns": [
+        "collection_id"
+      ],
+      "toTable": "catalog.collections",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.collection_products/collection_products_product_id_fkey",
+      "name": "collection_products_product_id_fkey",
+      "fromTable": "catalog.collection_products",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.prices/prices_variant_id_fkey",
+      "name": "prices_variant_id_fkey",
+      "fromTable": "catalog.prices",
+      "fromColumns": [
+        "variant_id"
+      ],
+      "toTable": "catalog.variants",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.product_images/product_images_product_id_fkey",
+      "name": "product_images_product_id_fkey",
+      "fromTable": "catalog.product_images",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.product_tax/product_tax_product_id_fkey",
+      "name": "product_tax_product_id_fkey",
+      "fromTable": "catalog.product_tax",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.product_tax/product_tax_tax_class_id_fkey",
+      "name": "product_tax_tax_class_id_fkey",
+      "fromTable": "catalog.product_tax",
+      "fromColumns": [
+        "tax_class_id"
+      ],
+      "toTable": "catalog.tax_classes",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.products/products_brand_id_fkey",
+      "name": "products_brand_id_fkey",
+      "fromTable": "catalog.products",
+      "fromColumns": [
+        "brand_id"
+      ],
+      "toTable": "catalog.brands",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.products/products_category_id_fkey",
+      "name": "products_category_id_fkey",
+      "fromTable": "catalog.products",
+      "fromColumns": [
+        "category_id"
+      ],
+      "toTable": "catalog.categories",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.reviews/reviews_author_id_fkey",
+      "name": "reviews_author_id_fkey",
+      "fromTable": "catalog.reviews",
+      "fromColumns": [
+        "author_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.reviews/reviews_product_id_fkey",
+      "name": "reviews_product_id_fkey",
+      "fromTable": "catalog.reviews",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.stock_levels/stock_levels_variant_id_fkey",
+      "name": "stock_levels_variant_id_fkey",
+      "fromTable": "catalog.stock_levels",
+      "fromColumns": [
+        "variant_id"
+      ],
+      "toTable": "catalog.variants",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.stock_levels/stock_levels_warehouse_id_fkey",
+      "name": "stock_levels_warehouse_id_fkey",
+      "fromTable": "catalog.stock_levels",
+      "fromColumns": [
+        "warehouse_id"
+      ],
+      "toTable": "catalog.warehouses",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.supplier_variants/supplier_variants_supplier_id_fkey",
+      "name": "supplier_variants_supplier_id_fkey",
+      "fromTable": "catalog.supplier_variants",
+      "fromColumns": [
+        "supplier_id"
+      ],
+      "toTable": "catalog.suppliers",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.supplier_variants/supplier_variants_variant_id_fkey",
+      "name": "supplier_variants_variant_id_fkey",
+      "fromTable": "catalog.supplier_variants",
+      "fromColumns": [
+        "variant_id"
+      ],
+      "toTable": "catalog.variants",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "catalog.variants/variants_product_id_fkey",
+      "name": "variants_product_id_fkey",
+      "fromTable": "catalog.variants",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.article_media/article_media_article_id_fkey",
+      "name": "article_media_article_id_fkey",
+      "fromTable": "content.article_media",
+      "fromColumns": [
+        "article_id"
+      ],
+      "toTable": "content.articles",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.article_media/article_media_media_id_fkey",
+      "name": "article_media_media_id_fkey",
+      "fromTable": "content.article_media",
+      "fromColumns": [
+        "media_id"
+      ],
+      "toTable": "content.media",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.article_products/article_products_article_id_fkey",
+      "name": "article_products_article_id_fkey",
+      "fromTable": "content.article_products",
+      "fromColumns": [
+        "article_id"
+      ],
+      "toTable": "content.articles",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.article_products/article_products_product_id_fkey",
+      "name": "article_products_product_id_fkey",
+      "fromTable": "content.article_products",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.article_tags/article_tags_article_id_fkey",
+      "name": "article_tags_article_id_fkey",
+      "fromTable": "content.article_tags",
+      "fromColumns": [
+        "article_id"
+      ],
+      "toTable": "content.articles",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.article_tags/article_tags_tag_id_fkey",
+      "name": "article_tags_tag_id_fkey",
+      "fromTable": "content.article_tags",
+      "fromColumns": [
+        "tag_id"
+      ],
+      "toTable": "content.tags",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.articles/articles_author_id_fkey",
+      "name": "articles_author_id_fkey",
+      "fromTable": "content.articles",
+      "fromColumns": [
+        "author_id"
+      ],
+      "toTable": "content.authors",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "RESTRICT",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.authors/authors_user_id_fkey",
+      "name": "authors_user_id_fkey",
+      "fromTable": "content.authors",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.comments/comments_article_id_fkey",
+      "name": "comments_article_id_fkey",
+      "fromTable": "content.comments",
+      "fromColumns": [
+        "article_id"
+      ],
+      "toTable": "content.articles",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.comments/comments_parent_id_fkey",
+      "name": "comments_parent_id_fkey",
+      "fromTable": "content.comments",
+      "fromColumns": [
+        "parent_id"
+      ],
+      "toTable": "content.comments",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.comments/comments_user_id_fkey",
+      "name": "comments_user_id_fkey",
+      "fromTable": "content.comments",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.media/media_uploaded_by_fkey",
+      "name": "media_uploaded_by_fkey",
+      "fromTable": "content.media",
+      "fromColumns": [
+        "uploaded_by"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.menu_items/menu_items_menu_id_fkey",
+      "name": "menu_items_menu_id_fkey",
+      "fromTable": "content.menu_items",
+      "fromColumns": [
+        "menu_id"
+      ],
+      "toTable": "content.menus",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.menu_items/menu_items_page_id_fkey",
+      "name": "menu_items_page_id_fkey",
+      "fromTable": "content.menu_items",
+      "fromColumns": [
+        "page_id"
+      ],
+      "toTable": "content.pages",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.menu_items/menu_items_parent_id_fkey",
+      "name": "menu_items_parent_id_fkey",
+      "fromTable": "content.menu_items",
+      "fromColumns": [
+        "parent_id"
+      ],
+      "toTable": "content.menu_items",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.page_revisions/page_revisions_author_id_fkey",
+      "name": "page_revisions_author_id_fkey",
+      "fromTable": "content.page_revisions",
+      "fromColumns": [
+        "author_id"
+      ],
+      "toTable": "content.authors",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.page_revisions/page_revisions_page_id_fkey",
+      "name": "page_revisions_page_id_fkey",
+      "fromTable": "content.page_revisions",
+      "fromColumns": [
+        "page_id"
+      ],
+      "toTable": "content.pages",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.pages/pages_parent_id_fkey",
+      "name": "pages_parent_id_fkey",
+      "fromTable": "content.pages",
+      "fromColumns": [
+        "parent_id"
+      ],
+      "toTable": "content.pages",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.search_documents/search_documents_article_id_fkey",
+      "name": "search_documents_article_id_fkey",
+      "fromTable": "content.search_documents",
+      "fromColumns": [
+        "article_id"
+      ],
+      "toTable": "content.articles",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "content.search_documents/search_documents_page_id_fkey",
+      "name": "search_documents_page_id_fkey",
+      "fromTable": "content.search_documents",
+      "fromColumns": [
+        "page_id"
+      ],
+      "toTable": "content.pages",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.exports/exports_requested_by_fkey",
+      "name": "exports_requested_by_fkey",
+      "fromTable": "ops.exports",
+      "fromColumns": [
+        "requested_by"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.flag_overrides/flag_overrides_flag_key_fkey",
+      "name": "flag_overrides_flag_key_fkey",
+      "fromTable": "ops.flag_overrides",
+      "fromColumns": [
+        "flag_key"
+      ],
+      "toTable": "ops.feature_flags",
+      "toColumns": [
+        "key"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.flag_overrides/flag_overrides_organisation_id_fkey",
+      "name": "flag_overrides_organisation_id_fkey",
+      "fromTable": "ops.flag_overrides",
+      "fromColumns": [
+        "organisation_id"
+      ],
+      "toTable": "auth.organisations",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.import_errors/import_errors_batch_id_fkey",
+      "name": "import_errors_batch_id_fkey",
+      "fromTable": "ops.import_errors",
+      "fromColumns": [
+        "batch_id"
+      ],
+      "toTable": "catalog.import_batches",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.job_failures/job_failures_job_id_fkey",
+      "name": "job_failures_job_id_fkey",
+      "fromTable": "ops.job_failures",
+      "fromColumns": [
+        "job_id"
+      ],
+      "toTable": "ops.jobs",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.schedule_runs/schedule_runs_job_id_fkey",
+      "name": "schedule_runs_job_id_fkey",
+      "fromTable": "ops.schedule_runs",
+      "fromColumns": [
+        "job_id"
+      ],
+      "toTable": "ops.jobs",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.schedule_runs/schedule_runs_schedule_name_fkey",
+      "name": "schedule_runs_schedule_name_fkey",
+      "fromTable": "ops.schedule_runs",
+      "fromColumns": [
+        "schedule_name"
+      ],
+      "toTable": "ops.schedules",
+      "toColumns": [
+        "name"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.webhook_deliveries/webhook_deliveries_endpoint_id_fkey",
+      "name": "webhook_deliveries_endpoint_id_fkey",
+      "fromTable": "ops.webhook_deliveries",
+      "fromColumns": [
+        "endpoint_id"
+      ],
+      "toTable": "ops.webhook_endpoints",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.webhook_deliveries/webhook_deliveries_outbox_id_fkey",
+      "name": "webhook_deliveries_outbox_id_fkey",
+      "fromTable": "ops.webhook_deliveries",
+      "fromColumns": [
+        "outbox_id"
+      ],
+      "toTable": "ops.outbox",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "ops.webhook_endpoints/webhook_endpoints_organisation_id_fkey",
+      "name": "webhook_endpoints_organisation_id_fkey",
+      "fromTable": "ops.webhook_endpoints",
+      "fromColumns": [
+        "organisation_id"
+      ],
+      "toTable": "auth.organisations",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.addresses/addresses_customer_id_fkey",
+      "name": "addresses_customer_id_fkey",
+      "fromTable": "public.addresses",
+      "fromColumns": [
+        "customer_id"
+      ],
+      "toTable": "public.customers",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.cart_items/cart_items_cart_id_fkey",
+      "name": "cart_items_cart_id_fkey",
+      "fromTable": "public.cart_items",
+      "fromColumns": [
+        "cart_id"
+      ],
+      "toTable": "public.carts",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.cart_items/cart_items_variant_id_fkey",
+      "name": "cart_items_variant_id_fkey",
+      "fromTable": "public.cart_items",
+      "fromColumns": [
+        "variant_id"
+      ],
+      "toTable": "catalog.variants",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.carts/carts_customer_id_fkey",
+      "name": "carts_customer_id_fkey",
+      "fromTable": "public.carts",
+      "fromColumns": [
+        "customer_id"
+      ],
+      "toTable": "public.customers",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.customers/customers_organisation_id_fkey",
+      "name": "customers_organisation_id_fkey",
+      "fromTable": "public.customers",
+      "fromColumns": [
+        "organisation_id"
+      ],
+      "toTable": "auth.organisations",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.customers/customers_user_id_fkey",
+      "name": "customers_user_id_fkey",
+      "fromTable": "public.customers",
+      "fromColumns": [
+        "user_id"
+      ],
+      "toTable": "auth.users",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.order_coupons/order_coupons_coupon_code_fkey",
+      "name": "order_coupons_coupon_code_fkey",
+      "fromTable": "public.order_coupons",
+      "fromColumns": [
+        "coupon_code"
+      ],
+      "toTable": "public.coupons",
+      "toColumns": [
+        "code"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.order_coupons/order_coupons_order_id_fkey",
+      "name": "order_coupons_order_id_fkey",
+      "fromTable": "public.order_coupons",
+      "fromColumns": [
+        "order_id"
+      ],
+      "toTable": "public.orders",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.order_items/order_items_order_id_fkey",
+      "name": "order_items_order_id_fkey",
+      "fromTable": "public.order_items",
+      "fromColumns": [
+        "order_id"
+      ],
+      "toTable": "public.orders",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.order_items/order_items_variant_id_fkey",
+      "name": "order_items_variant_id_fkey",
+      "fromTable": "public.order_items",
+      "fromColumns": [
+        "variant_id"
+      ],
+      "toTable": "catalog.variants",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "SET NULL",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.orders/orders_billing_address_id_fkey",
+      "name": "orders_billing_address_id_fkey",
+      "fromTable": "public.orders",
+      "fromColumns": [
+        "billing_address_id"
+      ],
+      "toTable": "public.addresses",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.orders/orders_customer_id_fkey",
+      "name": "orders_customer_id_fkey",
+      "fromTable": "public.orders",
+      "fromColumns": [
+        "customer_id"
+      ],
+      "toTable": "public.customers",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "RESTRICT",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.orders/orders_shipping_address_id_fkey",
+      "name": "orders_shipping_address_id_fkey",
+      "fromTable": "public.orders",
+      "fromColumns": [
+        "shipping_address_id"
+      ],
+      "toTable": "public.addresses",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.return_items/return_items_order_id_line_no_fkey",
+      "name": "return_items_order_id_line_no_fkey",
+      "fromTable": "public.return_items",
+      "fromColumns": [
+        "order_id",
+        "line_no"
+      ],
+      "toTable": "public.order_items",
+      "toColumns": [
+        "order_id",
+        "line_no"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.return_items/return_items_return_id_fkey",
+      "name": "return_items_return_id_fkey",
+      "fromTable": "public.return_items",
+      "fromColumns": [
+        "return_id"
+      ],
+      "toTable": "public.returns",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.returns/returns_order_id_fkey",
+      "name": "returns_order_id_fkey",
+      "fromTable": "public.returns",
+      "fromColumns": [
+        "order_id"
+      ],
+      "toTable": "public.orders",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.shipment_items/shipment_items_order_id_line_no_fkey",
+      "name": "shipment_items_order_id_line_no_fkey",
+      "fromTable": "public.shipment_items",
+      "fromColumns": [
+        "order_id",
+        "line_no"
+      ],
+      "toTable": "public.order_items",
+      "toColumns": [
+        "order_id",
+        "line_no"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.shipment_items/shipment_items_shipment_id_fkey",
+      "name": "shipment_items_shipment_id_fkey",
+      "fromTable": "public.shipment_items",
+      "fromColumns": [
+        "shipment_id"
+      ],
+      "toTable": "public.shipments",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.shipments/shipments_order_id_fkey",
+      "name": "shipments_order_id_fkey",
+      "fromTable": "public.shipments",
+      "fromColumns": [
+        "order_id"
+      ],
+      "toTable": "public.orders",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.shipments/shipments_warehouse_id_fkey",
+      "name": "shipments_warehouse_id_fkey",
+      "fromTable": "public.shipments",
+      "fromColumns": [
+        "warehouse_id"
+      ],
+      "toTable": "catalog.warehouses",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "NO ACTION",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.wishlist_items/wishlist_items_product_id_fkey",
+      "name": "wishlist_items_product_id_fkey",
+      "fromTable": "public.wishlist_items",
+      "fromColumns": [
+        "product_id"
+      ],
+      "toTable": "catalog.products",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.wishlist_items/wishlist_items_wishlist_id_fkey",
+      "name": "wishlist_items_wishlist_id_fkey",
+      "fromTable": "public.wishlist_items",
+      "fromColumns": [
+        "wishlist_id"
+      ],
+      "toTable": "public.wishlists",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    },
+    {
+      "id": "public.wishlists/wishlists_customer_id_fkey",
+      "name": "wishlists_customer_id_fkey",
+      "fromTable": "public.wishlists",
+      "fromColumns": [
+        "customer_id"
+      ],
+      "toTable": "public.customers",
+      "toColumns": [
+        "id"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO ACTION"
+    }
+  ]
+}
