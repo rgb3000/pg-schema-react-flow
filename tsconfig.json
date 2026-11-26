@@ -3,7 +3,7 @@
      ships raw TypeScript, so `skipLibCheck` does not apply to it: a consumer's
      own `tsc --noEmit` checks these sources under *its* options. A flag that is
      on there and off here lets code in that fails over there.
-     Reference consumer: surfsurf's tsconfig.base.json. */
+     */
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
